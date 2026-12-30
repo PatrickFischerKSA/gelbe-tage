@@ -51,3 +51,9 @@ Die in fronten.js und zwischenstaende.js manuell digitalisierten Polygone bilden
 ### Porträt und Interview
 
 In „Zum Stück“ ist das [Porträt von Daniela Janjic](https://www.archiv.burg-huelshoff.de/programm/kuenstlerinnen/daniela-janjic) mit dem Bildnachweis © Daniela Janjic direkt aus dem Archiv der Burg Hülshoff eingebunden. Der [Beitrag zu «Gelbe Tage»](https://arttv.ch/buehne/gelbe-tage/) enthält Aufführungsausschnitte und Interviewpassagen. Der offizielle arttv-Player wird erst auf Klick geladen und beim Schliessen entfernt. Beide Inhalte benötigen Internetzugang. Die Mediendateien bleiben bei den Anbietern.
+
+## Aufführungsausschnitte
+
+Unter „Zum Stück“ stehen die Sprungmarken in Filmreihenfolge. In den Szenen 1, 2, 3, 6, 8 und 15 findet sich jeweils ein kurzer Beobachtungsauftrag. Der Vorspann dient zusätzlich als Bildvergleich zu Szene 3. Die Einteilung folgt dem gesprochenen Dialog und den Schnitten im [arttv-Beitrag](https://arttv.ch/buehne/gelbe-tage/). Die Textfassung und die Bühnenfassung unterscheiden sich teilweise.
+
+Die Zeitangaben in auffuehrung.js beziehen sich auf den 4:40 Minuten langen Originalbeitrag. Die Ausschnitte verwenden die externe Videodatei des arttv-Players mit lokaler Zeitsteuerung. Es wird keine Videokopie veröffentlicht. Die vollständige Reportage bleibt über den offiziellen Player in der Autorinnenbox verfügbar.

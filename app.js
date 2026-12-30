@@ -16,11 +16,13 @@ function progress(){
  $('list').textContent='Szenen '+num(index)+'/17'
 }
 function render(){
+ stopFilm()
  index=Math.max(0,Math.min(16,(parseInt(location.hash.slice(1))||1)-1))
  data[index]??={}
  const [t,page,plot,term,fact,idea,q]=scenes[index]
  document.title=t+' · Gelbe Tage'
  $('content').innerHTML=`<div class="hero"><div><small>Daniela Janjic · Gelbe Tage</small><h1>${t}</h1><b>${act(index)}. Akt &nbsp; / &nbsp; Szene ${num(index)}</b> &nbsp; · &nbsp; S. ${page}</div>${stage(index)}</div>
+ ${filmSection(index)}
  <div class="grid"><section><small>Im Text</small><h2>Was geschieht?</h2>${plot}</section><section><small>Sachkommentar</small><h2>${term}</h2>${fact}</section></div>
  <section class="idea"><small>Szenische Skizze &nbsp; / &nbsp; Regieidee</small>${idea}</section>
  ${historyCard(index)}`
@@ -34,7 +36,7 @@ function render(){
  readScene()
  window.scrollTo(0,0)
 }
-function show(html){$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
+function show(html){$('sceneFilm')?.pause();$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
 $('modal').onclick=e=>{
  if(e.target.closest('a[href^="#"]'))$('modal').close()
  if(e.target.id==='loadInterview'){
@@ -83,6 +85,9 @@ $('info').onclick=()=>show(`<small>Daniela Janjic</small><h2>Gelbe Tage</h2>
 <a class="source" href="https://arttv.ch/buehne/gelbe-tage/" target="_blank" rel="noopener noreferrer">Beitrag bei arttv öffnen ↗</a>
 </div>
 </section>
+<section class="filmIndex"><h3>Auf der Bühne · in Filmreihenfolge</h3>
+<p>Wähle eine Stelle, um die Szene mit Video und Beobachtungsauftrag zu öffnen.</p>
+${cuts.map(c=>filmButton(c,true)).join('')}</section>
 <h3>Figuren · S. 2</h3>Die Frau (25) und ihr Bruder (21) zählen zu den «hinterhältigen Kartoffeln». Der Mann (26) gehört zu den «verdorbenen Bauern». Die «roten Aggros» treten als dritte Partei ohne eigene Bühnenfigur auf. Die abwertenden Namen legen keine eindeutige Zuordnung zu realen Bevölkerungsgruppen fest.
 <h3>Lesespuren</h3>
 <p>Spiel und Bündnis · <a href="#2">Mannschaften</a> → <a href="#5">Allianz</a> → <a href="#8">Bruch</a></p>
