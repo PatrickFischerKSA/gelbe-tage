@@ -66,3 +66,25 @@ dialog:has(#atlas){width:min(1100px,96vw);max-height:94dvh}
 @media(max-width:1100px){nav button{padding-inline:9px}}
 @media(max-width:800px){.panes{display:block}.land{max-height:none}.switches button{font-size:14px;padding:8px}.years button{padding:8px 5px}.mapfoot a{order:3;width:100%;text-align:center}dialog:has(#atlas){padding:14px}.story{padding-top:6px}}
 .land.war text.neighbor{fill:#746f61;font:7px Arial;letter-spacing:1px;stroke:none}
+#frontPanel{margin-top:16px}
+.frontHead,.toggles,.ticks{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 14px Arial}
+.frontHead output{text-align:right}
+#warTime{width:100%;margin:5px 0 0;accent-color:#333;height:25px;cursor:ew-resize}
+.ticks{margin-bottom:14px}
+.ticks button{padding:6px 8px}
+.ticks button[aria-pressed=true]{background:#ffce24}
+#field .land{max-height:44vh}
+#field text{font-size:9px}
+#field .daytonLine{stroke:#7225ab;stroke-dasharray:6 3;stroke-width:2.3;fill:none;vector-effect:non-scaling-stroke}
+#field .old g path{fill:none;stroke:#17376b;stroke-width:1.7;stroke-dasharray:2 2}
+#field .old>path{display:none}
+#parties{display:flex;gap:5px 14px;flex-wrap:wrap;margin:12px 0;font:13px/1.35 Arial}
+#parties div{display:flex;align-items:center;gap:6px}
+#parties b{display:inline-block;width:19px;height:12px;flex:none}
+#parties b.edge,#parties b.past,#parties b.peaceLine{height:0;border-top:1px solid #493934}
+#parties b.past{border-top:2px dotted #17376b}
+#parties b.peaceLine{border-top:2px dashed #7225ab}
+.toggles{justify-content:start;gap:12px;flex-wrap:wrap;font:14px Arial}
+.toggles label{cursor:pointer}
+#frontPanel details{border-top:1px solid #ccc;padding:12px 0}
+@media(max-width:600px){#atlas .switches button{font-size:13px;padding:8px 5px}.ticks button{padding:6px 3px}.frontHead{font-size:13px}#field .land{max-height:none}}

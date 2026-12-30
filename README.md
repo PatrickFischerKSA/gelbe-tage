@@ -21,6 +21,19 @@ geschichte.js enthält Zeitleiste, historische Vergleiche und Quellen, lesen.js 
 „Karten“ öffnet die zur jeweiligen Szene passende Zeitstation. Über die Jahresleiste, die Republiken oder die Städte lassen sich andere Stationen ansteuern. Ein Klick auf einen Szenentitel führt zurück zur Lektüre.
 
 - Zerfall Jugoslawiens in fünf Schritten von 1990 bis 2006. Die vereinfachten heutigen Länderumrisse dienen als Annäherung an die damaligen Republikgrenzen. Kosovo ist bis 1992 in Serbien einbezogen und 2006 als Gebiet unter UN-Verwaltung markiert.
-- Bosnienkrieg in sechs Stationen von 1992 bis 1995. Die Ortsmarken stehen für ausgewählte Ereignisse. Sie zeigen weder Frontlinien noch den räumlichen Umfang der UN-Schutzzonen.
+- Bosnienkrieg in sechs Stationen von 1992 bis 1995. Die Ortsmarken stehen für ausgewählte Ereignisse. Über „Bosnienkrieg · Fronten“ öffnet sich die gesonderte Ansicht zur militärischen Kontrolle.
 
 Die Quellen sind bei den jeweiligen Stationen in karten.js verlinkt. umrisse.js enthält lokal gespeicherte Vektorpfade aus [Natural Earth, Admin 0, 1:50 Mio.](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/). Die Karten benötigen keinen externen Kartendienst.
+
+## Fronten und Gebietskontrolle
+
+Der Zeitregler wechselt zwischen vier Kartenständen. „Vorherige Linien“ legt den vorangehenden Stand gepunktet über die Karte. Bei der letzten Station lässt sich die in Dayton vereinbarte Linie unabhängig davon einblenden.
+
+| Stand | Grundlage |
+| --- | --- |
+| Januar 1993 | Aus den Schraffuren zu früheren Kontrollverhältnissen auf der [CIA-Karte von 1995](https://www.loc.gov/item/2009584251/) rekonstruiert. Unsicherster Stand, besonders bei gemeinsam kontrollierten Flächen. |
+| 1994 | [CIA, Balkan Battlegrounds, 2002](https://commons.wikimedia.org/wiki/File:Bosnia_areas_of_control_Sep_94.jpg). Die Beschreibung nennt März, der Dateiname September. Deshalb keine Monatszuweisung. |
+| Ende Mai 1995 | [Territorial Changes in Bosnia and Herzegovina Since January 1993](https://www.loc.gov/item/2009584251/), Farbflächen der US-Karte ohne die historischen Schraffuren. |
+| 24. November 1995 | [Dayton Agreement Over Areas of Control](https://www.loc.gov/item/95685686/), Flächen der militärischen Kontrolle und separate Vereinbarungslinie. |
+
+Die in fronten.js manuell digitalisierten Polygone basieren auf den Quellenblättern mit den Abmessungen 1103 × 1120, 660 × 657 und 1111 × 1120. Affine Transformationen anhand von Ortslagen passen die Übertragungen in die Übersicht ein. Der Zuschnitt folgt dem vereinfachten Landesumriss. Die bosnisch-serbisch kontrollierte Fläche bildet den Hintergrund, darüber liegen die übrigen Kontrollgebiete. Die Ränder sind angenäherte Kontrolllinien, auch zwischen Verbündeten. Abweichungen von mehreren Kilometern sind möglich. Kleine Enklaven, Korridore, lokale Akteure und innerstädtische Fronten sind nur eingeschränkt erfasst. Keine Flächenberechnungen oder Schlüsse auf einzelne Gebäude aus der Übersicht ableiten. Es werden keine Zwischenstände interpoliert.

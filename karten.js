@@ -74,32 +74,33 @@ function geography(type,step){
  return `<svg class="land ${type?'war':''}" viewBox="${type?'102 103 293 231':'-3 0 559 461'}" role="img" aria-label="${type?(step===5?'Bosnien und Herzegowina':active.join(', ')):(active.map(id=>republics[id][0].replace('|',' ')).join(', ')||'Sechs Teilrepubliken')}"><defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 0L6 6" stroke="#43483d"/></pattern></defs>${drawing}</svg>`
 }
 function atlas(type,step){
- const row=periods[type][step]
+ const row=periods[type===2?1:type][step]
  const [date,title,description,active,related,refs]=row
  const links=related.map(n=>`<a href="#${n}" ${n===index+1?'aria-current="page"':''}>${num(n-1)} · ${scenes[n-1][0]}</a>`).join('')
  const controls=(values,key,current)=>values.map((v,i)=>`<button data-${key}="${i}" aria-pressed="${current===i}">${v}</button>`).join('')
  const legend=type?(step===5?'Gelb zeigt das Staatsgebiet.':'Gelbe Punkte markieren die Orte dieser Station. Andere Orte lassen sich ebenfalls auswählen.'):'<i></i> Gemeinsamer Staat &nbsp; <i></i> Trennung in dieser Phase &nbsp; <i></i> Bereits ausgetreten'
  const html=`<div id="atlas"><small>Historische Karten</small>
- <div class="switches">${controls(['Zerfall Jugoslawiens','Bosnienkrieg'],'map',type)}</div>
- <div class="years">${controls(periods[type].map(r=>r[0]),'time',step)}</div>
+ <div class="switches">${controls(['Zerfall Jugoslawiens','Bosnienkrieg · Ereignisse','Bosnienkrieg · Fronten'],'map',type)}</div>
+ ${type===2?frontPanel([0,0,0,1,2,3][step]):`<div class="years">${controls(periods[type].map(r=>r[0]),'time',step)}</div>
  <div class="panes"><div><div class="geo">${geography(type,step)}</div>
  <div class="key">${legend}</div>
- <p class="hint">${type?'Wähle eine Stadt für die nächste zugehörige Station. Die Karte zeigt ausgewählte Ereignisse. Frontverläufe und die Ausdehnung der Schutzzonen sind ausgespart.':'Wähle eine Republik für den Zeitpunkt der Trennung. Die Farben zeigen politische Schritte, unabhängig von militärischer Kontrolle und internationaler Anerkennung.'}</p></div>
+ <p class="hint">${type?'Wähle eine Stadt für die nächste zugehörige Station. Die Karte zeigt ausgewählte Ereignisse. Unter „Bosnienkrieg · Fronten“ kannst du die Kontrollgebiete mit dem Zeitregler vergleichen.':'Wähle eine Republik für den Zeitpunkt der Trennung. Die Farben zeigen politische Schritte, unabhängig von militärischer Kontrolle und internationaler Anerkennung.'}</p></div>
  <div class="story" aria-live="polite"><small>${date} · ${step+1} / ${periods[type].length}</small><h2>${title}</h2><p>${description}</p>
  <div class="source">${refs.map(k=>`<a href="${references[k][1]}" target="_blank" rel="noopener noreferrer">${references[k][0]} ↗</a>`).join(' · ')}</div>
  <h3>Zum Vergleich im Stück</h3><div class="related">${links}</div>
  <p class="hint">Die Schauplätze im Drama bleiben unbenannt. Die Verknüpfungen sind Lesevorschläge.</p></div></div>
- <div class="mapfoot"><button data-time="${step-1}" ${step===0?'disabled':''}>← Früher</button><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/">Vereinfachte Umrisse · Natural Earth</a><button data-time="${step+1}" ${step===periods[type].length-1?'disabled':''}>Später →</button></div></div>`
+ <div class="mapfoot"><button data-time="${step-1}" ${step===0?'disabled':''}>← Früher</button><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/">Vereinfachte Umrisse · Natural Earth</a><button data-time="${step+1}" ${step===periods[type].length-1?'disabled':''}>Später →</button></div>`}</div>`
  if($('modal').open)$('body').innerHTML=html
  else show(html)
  $('modal').scrollTop=0
+ if(type===2)activateFront()
  $('atlas').onclick=e=>{
   const target=e.target.closest('[data-map],[data-time]')
   if(!target)return
   const next=target.dataset.map===undefined?type:Number(target.dataset.map)
-  const time=target.dataset.time===undefined?(sceneMaps[index][0]===next?sceneMaps[index][1]:0):Number(target.dataset.time)
+  const time=target.dataset.time===undefined?(next===2?(type===1?step:sceneMaps[index][0]===1?sceneMaps[index][1]:0):next===1&&type===2?[1,3,4,5][Number($('warTime').value)]:sceneMaps[index][0]===next?sceneMaps[index][1]:0):Number(target.dataset.time)
   atlas(next,time)
-  document.querySelector('.years [aria-pressed=true]').focus({preventScroll:true})
+  document.querySelector('#warTime,.years [aria-pressed=true]').focus({preventScroll:true})
  }
 }
 document.getElementById('maps').onclick=()=>atlas(...sceneMaps[index])
