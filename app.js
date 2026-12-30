@@ -51,6 +51,12 @@ $('journal').onclick=()=>{
 }
 $('info').onclick=()=>show(`<small>Daniela Janjic</small><h2>Gelbe Tage</h2>
 <p>Wie wird aus einem Mitspieler ein Feind? Folge beim Lesen dem Wort «wir». Zeichne nach jedem Akt einen Kreis um die Figuren, die damit gemeint sind.</p>
+<section class="authorBox" aria-labelledby="authorTitle">
+<small>Zur Autorin</small><h3 id="authorTitle">Daniela Janjic</h3>
+<p>Daniela Janjic wurde 1984 in Mostar geboren. Sie wuchs in Bosnien und Herzegowina und in Schweden auf. 1993 kam sie in die Schweiz.</p>
+<p>Ihr erstes Theaterstück «Gelbe Tage» entstand 2005/06 in der Zürcher Schreibwerkstatt «Dramenprozessor». Janjic lässt den Schauplatz offen. Woran erkennst du in <a href="#9">Szene 9</a>, wie der Krieg die Stadt verändert hat?</p>
+<div class="source"><a href="https://www.rowohlt-theaterverlag.de/autor/daniela-janjic-198" target="_blank" rel="noopener">Rowohlt Theater Verlag ↗</a> · <a href="https://mtlproduktionen.ch/produktionen/daniela-janjic" target="_blank" rel="noopener">MTL Produktionen ↗</a></div>
+</section>
 <h3>Figuren · S. 2</h3>Die Frau (25) und ihr Bruder (21) zählen zu den «hinterhältigen Kartoffeln». Der Mann (26) gehört zu den «verdorbenen Bauern». Die «roten Aggros» treten als dritte Partei ohne eigene Bühnenfigur auf. Die abwertenden Namen legen keine eindeutige Zuordnung zu realen Bevölkerungsgruppen fest.
 <h3>Lesespuren</h3>
 <p>Spiel und Bündnis · <a href="#2">Mannschaften</a> → <a href="#5">Allianz</a> → <a href="#8">Bruch</a></p>

@@ -21,20 +21,25 @@ const situations=[
 const traceMay='matrix(.28575 .00366 -.00052 .28351 89.77 64.19)'
 const trace94='matrix(.44263 -.00248 -.00566 .44086 89.49 72.97)'
 const traceNov='matrix(.29348 .00223 -.00176 .29537 86.82 61.01)'
-const traceColors={outside:'#eeeade',other:'#f9f6e6',allies:'#86b6ce',a:'#70b7a9',h:'#efc264',s:'#d99189',joint:'url(#joint)',un:'#8ca3cf',west:'#b9a3d2'}
-function controlAreas(n){
+const traceColors={unknown:'url(#uncertain)',outside:'#eeeade',other:'#f9f6e6',allies:'#86b6ce',a:'#70b7a9',h:'#efc264',s:'#d99189',joint:'url(#joint)',un:'#8ca3cf',west:'#b9a3d2'}
+function controlAreas(n,changes={}){
  if(typeof n==="string")return nationalLayer(n)
  const poly=(party,d)=>`<path fill="${traceColors[party]}" d="${d}" stroke="#493934" stroke-width=".65" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
  let layers=''
  if(n===0||n===2){
   layers+=poly('h','M245 600L310 499 345 508 384 531 419 525 448 532 467 512 505 532 550 576 572 657 581 720 599 796 594 816 682 888 678 940 230 930Z M680 232L741 230 745 284 725 277 702 263Z')
-  layers+=poly('a','M168 212L245 207 275 249 271 277 260 297 234 301 223 323 202 337 172 330Z M464 512L510 475 528 453 557 403 580 414 599 389 580 382 570 339 607 337 618 389 629 400 645 411 650 435 660 437 679 383 659 371 649 342 611 331 629 316 653 317 676 294 693 313 711 314 727 302 750 311 744 329 754 337 732 346 730 363 750 363 763 390 782 365 788 395 777 416 758 410 741 471 719 480 710 500 690 501 660 525 637 531 625 551 632 568 661 576 679 557 694 551 675 549 658 553 653 564 669 589 656 641 648 657 620 662 589 630 590 675 573 691 584 726 572 724 564 697 576 669 554 655 516 655 500 639 550 592 522 543 505 540 496 555Z M814 472L838 478 834 501 813 505 808 493Z M805 519L822 515 833 538 810 544Z M746 588L771 581 781 607 766 622 739 608Z')
+  layers+=poly('a','M168 212L245 207 275 249 271 277 260 297 234 301 223 323 202 337 172 330Z M464 512L510 475 528 453 557 403 580 414 599 389 580 382 570 339 607 337 618 389 629 400 645 411 650 435 660 437 679 383 659 371 649 342 611 331 629 316 653 317 676 294 693 313 711 314 727 302 750 311 744 329 754 337 732 346 730 363 750 363 763 390 782 365 788 395 777 416 758 410 741 471 719 480 710 500 690 501 660 525 637 531 625 551 632 568 661 576 679 557 694 551 675 549 658 553 653 564 669 589 656 641 648 657 620 662 589 630 590 675 573 691 584 726 572 724 564 697 576 669 554 655 516 655 500 639 550 592 522 543 505 540 496 555Z M746 588L771 581 781 607 766 622 739 608Z')
+  if(!changes.srebrenica)layers+=poly('a','M814 472L838 478 834 501 813 505 808 493Z')
+  if(!changes.zepa)layers+=poly(changes.srebrenica?'unknown':'a','M805 519L822 515 833 538 810 544Z')
   layers+=poly('h','M590 416L596 390 620 389 631 397 616 418Z M531 481L541 463 560 472 587 502 589 516 565 493 546 492Z M587 552L605 523 629 544 619 564Z M657 493L668 484 681 495 670 504Z')
   if(n===0){
    layers+=poly('s','M284 510L331 497 370 512 386 532 340 547Z M429 535L459 520 471 501 510 537 493 556Z M214 304L220 294 234 289 248 294 225 318 220 312 216 310Z M185 311L191 311 200 326 199 335 184 334Z M535 440L555 404 581 413 586 401 619 403 616 416 561 424Z M642 483L665 472 692 496 676 510Z')
    layers+=poly('a','M767 448L791 429 819 448 840 454 859 476 909 507 884 531 828 517 815 543 792 552 789 530 800 505 789 478Z M636 581L671 593 712 611 665 651 640 654Z M734 597L749 588 775 580 808 586 818 602 777 620 753 621 737 613Z')
    layers+=poly('joint','M463 510L517 463 552 469 576 488 622 490 608 523 631 551 607 577 596 612 590 673 575 689 554 658 512 654 500 640 550 592 523 544 499 554Z')
-  }else layers+=poly('west','M171 199L231 194 222 219 207 239 189 241Z')+poly('un','M652 581L668 593 657 607 672 620 656 633 639 623 641 604Z')
+  }else{
+   if(!changes.velika)layers+=poly('west','M171 199L231 194 222 219 207 239 189 241Z')
+   layers+=poly('un','M652 581L668 593 657 607 672 620 656 633 639 623 641 604Z')
+  }
  }else if(n===1){
   layers+=poly('h','M208 390L274 336 314 350 363 325 388 381 389 465 398 495 391 514 445 562 409 620 200 594Z M438 128L476 138 483 177 455 161Z')
   layers+=poly('a','M103 123L149 115 182 155 173 182 139 204 119 190Z M306 327L330 300 341 284 358 280 353 262 380 258 387 238 373 214 399 210 403 235 440 237 421 217 405 209 411 195 426 194 439 180 456 193 471 188 489 200 483 211 474 213 482 231 503 227 517 225 506 254 490 260 482 287 487 298 471 297 466 312 440 309 442 326 416 334 408 356 437 369 431 411 416 415 390 390 386 429 374 439 383 457 372 452 370 436 379 423 370 414 339 412 328 401 346 391 360 373 346 359 345 340 334 337 328 347 315 349Z M431 347L440 344 448 350 438 358 431 356Z M525 296L542 295 547 309 536 317 525 310Z M527 323L536 327 537 337 525 342Z M484 368L502 365 511 382 488 393 479 382Z')
@@ -46,7 +51,7 @@ function controlAreas(n){
   layers+=poly('h','M582 413L596 388 616 387 627 397 619 413Z M537 477L547 465 565 484 579 483 593 508 608 525 627 538 627 555 603 557 586 537 598 522 582 509 574 493 552 488Z M655 493L660 482 670 483 665 490Z')
   layers+='<path class="daytonLine" d="M637 256L653 268 679 251 M685 248L704 270 732 279 M285 270L292 299 317 307 353 307 385 323 401 381 392 393 338 386 327 400 350 423 398 459 439 500 466 504 475 482 458 428 465 406 489 407 520 431 537 432 569 414 588 407 591 383 577 353 590 340 611 344 616 374 663 372 650 356 616 337 627 323 651 322 663 292 680 288 692 310 715 298 739 308 741 335 727 345 725 366 750 384 775 367 765 399 742 423 730 442 740 476 705 501 682 536 686 559 654 560 674 588 709 595 736 573 765 575 787 600 744 624 677 603 658 643 629 647 600 642 593 655 594 702 591 718 601 747 590 754 596 801 644 852 685 871"/>'
  }
- return `<defs><clipPath id="biHoutline"><path d="${outlines.BIH}"/></clipPath><pattern id="joint" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#70b7a9"/><rect width="9" height="18" fill="#efc264"/></pattern></defs><g clip-path="url(#biHoutline)"><path d="${outlines.BIH}" fill="${traceColors.s}"/><g transform="${[traceMay,trace94,traceMay,traceNov][n]}">${layers}</g></g><path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width="1"/>`
+ return `<defs><clipPath id="biHoutline"><path d="${outlines.BIH}"/></clipPath>${changes.srebrenica&&!changes.zepa?'<pattern id="uncertain" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="4" height="10" fill="#514c41"/></pattern>':''}<pattern id="joint" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#70b7a9"/><rect width="9" height="18" fill="#efc264"/></pattern></defs><g clip-path="url(#biHoutline)"><path d="${outlines.BIH}" fill="${traceColors.s}"/><g transform="${[traceMay,trace94,traceMay,traceNov][n]}">${layers}</g></g><path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width="1"/>`
 }
 function frontPanel(initial){
  const width=records.length-1
@@ -57,12 +62,12 @@ function frontPanel(initial){
  <div class="scope" id="scope"></div>
  <div class="panes"><div>
  <div class="geo" id="field"></div>
- <div id="parties"></div>
+ <div id="stand" hidden></div><div id="parties"></div>
  <div class="toggles"><label><input type="checkbox" checked id="townLabels"> Orte</label>
  <label><input type="checkbox" id="prior"> <span id="compareLabel">Vorherige Linien</span></label>
  <label id="peace"><input type="checkbox" checked id="dayton"> Dayton-Linie</label></div>
  </div><div class="story" id="report" aria-live="polite"></div></div>
- <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen datierten Kartenblättern mit unterschiedlich langen Zeitabständen. ◇ bezeichnet eine regionale Quelle. Der gestrichelte Rahmen zeigt, wo ihre Daten in die Landeskarte eingepasst sind. Die blassen Flächen ausserhalb zeigen die datierte Landeskarte zur Orientierung und belegen keine unveränderte Kontrolle. Vergleiche beziehen sich auf den letzten Stand derselben Region oder auf die vorherige landesweite Quelle. Kleine Unterschiede können durch den Quellenwechsel entstehen. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
+ <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen datierten Kartenblättern mit unterschiedlich langen Zeitabständen. ◇ bezeichnet eine regionale Quelle. Der gestrichelte Rahmen zeigt, wo ihre Daten in die Landeskarte eingepasst sind. Ausserhalb des Rahmens bleibt der letzte belegte Verlauf erhalten. Bei Überschneidungen hat die neuere Karte Vorrang. Ein übernommener Verlauf belegt nur den Stand seiner Quelle. Neue Landeskarten ersetzen frühere Teilstände. Die gestrichelten Rahmen sind keine Fronten. Vergleiche beziehen sich auf den letzten Stand derselben Region oder auf die vorherige landesweite Quelle. Kleine Unterschiede können durch den Quellenwechsel entstehen. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
  <p>Die Flächen sind aus historischen Karten von Hand übertragen und an Ortslagen der heutigen Übersicht angepasst. Kleine Enklaven, Korridore und geteilte Städte sind nur näherungsweise erfasst. Die Quellen fassen mehrere Verbände zusammen, darunter kroatische Kräfte im Herbst 1995. Die Mai-Karte kennzeichnet bei Velika Kladuša ein Gebiet unter gemeinsamer Kontrolle von Krajina-Serben und lokalen Abspaltern. Andere Blätter differenzieren dort weniger stark. Die Farben geben weder die Bevölkerungszusammensetzung noch völkerrechtliche Grenzen an.</p>
  <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/" target="_blank" rel="noopener">Landesumriss · Natural Earth ↗</a></details></div>`
 }
@@ -74,9 +79,8 @@ function activateFront(){
   const earlier=records.slice(0,pos).reverse().find(r=>r[3]===region)
   const simple=['jun92','nov92','nov93'].includes(n)
   const regional=Boolean(region)
-  const baseDate=n==='west2'?'20. Oktober 1995':'Ende Mai 1995'
   $('when').textContent=date
-  $('scope').textContent=region?'◇ '+region+' · Blasse Flächen · '+baseDate:'Landeskarte · ◇ kennzeichnet regionale Ergänzungen'
+  $('scope').textContent=region?'◇ '+region+' · Letzter belegter Stand je Gebiet':'Landeskarte · ◇ kennzeichnet regionale Ergänzungen'
   range.setAttribute('aria-valuetext',date)
   document.querySelectorAll('[data-snap]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.snap)===pos))
   $('prior').disabled=!earlier
@@ -92,24 +96,28 @@ function activateFront(){
   const markers=Object.entries(names).map(([name,[x,y,dx,dy]])=>`<g transform="translate(${(x-13)*52} ${(47-y)*72})"><circle r="${regional?1.35:2}" stroke="white" stroke-width=".7"/><text x="${dx}" y="${dy}" style="text-anchor:${dx<0?'end':dx?'start':'middle'}">${name==='Bosansko Grahovo'?'Bosansko<tspan x="-7" dy="10">Grahovo</tspan>':name}</text></g>`).join('')
   const compare=earlier&&$('prior').checked
   const prior=compare&&!regional?`<g class="old">${controlAreas(earlier[0]).replaceAll('biHoutline','oldOutline').replaceAll('joint','oldJoint')}</g>`:''
-  const layer=regional?regionalMap(n,compare,false):controlAreas(n)
+  const composite=regional?accumulatedMap(pos,compare):null
+  const layer=composite?.map??controlAreas(n)
   const inset=region==='Ostbosnien'?eastInset(n,compare,$('townLabels').checked):''
   $('field').innerHTML=`<svg viewBox="102 103 293 231" class="land war" role="img" aria-label="Kontrollgebiete, ${date}. ${title}">${layer}${prior}${inset}${$('townLabels').checked?markers:''}</svg>`
   if(n===3)$('field').querySelector('.daytonLine').style.display=$('dayton').checked?'':'none'
+  $('stand').hidden=!regional
+  $('stand').innerHTML=regional?`<strong>Quellenstände 1995</strong> · ${composite.sources.join(' · ')}${composite.note?'<p>'+composite.note+'</p>':''}`:''
   const items=[['s',simple?'Serbisch kontrolliert':'Bosnisch-serbische Kräfte (VRS)']]
   if(simple)items.push(['other','Übrige Gebiete · keine durchgehende Zuordnung'])
   else{
    items.push(['a','Armee der Republik Bosnien und Herzegowina (ARBiH)'],['h','Kroatische Kräfte (HVO u. a.)'])
+   if(n==='south1')items.push(['unknown','Žepa · Lage am Morgen unsicher'])
    if(region==='Westbosnien')items.push(['allies','Regierungsarmee und kroatische Verbündete'])
    if(n===0)items.push(['joint','Frühere gemeinsame Kontrolle von ARBiH und HVO'])
    if(n===1||n===2||n==='oct'||regional)items.push(['un','UN-Patrouillengebiet'])
    if(n===2||(regional&&n!=='west2'&&n!=='west1'))items.push(['west','Krajina-Serben und lokale Abspalter um Velika Kladuša'])
   }
-  $('parties').innerHTML=items.map(([key,t])=>`<div><b style="background:${key==='joint'?'repeating-linear-gradient(45deg,#70b7a9 0 4px,#efc264 4px 8px)':traceColors[key]}"></b>${t}</div>`).join('')+
+  $('parties').innerHTML=items.map(([key,t])=>`<div><b style="background:${key==='unknown'?'repeating-linear-gradient(45deg,white 0 3px,#514c41 3px 5px)':key==='joint'?'repeating-linear-gradient(45deg,#70b7a9 0 4px,#efc264 4px 8px)':traceColors[key]}"></b>${t}</div>`).join('')+
   '<div><b class="edge"></b>Kontrolllinie, teils Front</div>'+(regional?'<div><b class="frameKey"></b>Bereich der regionalen Quelle</div>':'')+(n==='nov93'?'<div><b class="peaceLine"></b>Front zwischen HVO und Regierungsarmee (Auswahl)</div>':'')+(compare?'<div><b class="past"></b>Vergleich · '+earlier[2][1]+'</div>':'')+(n===3&&$('dayton').checked?'<div><b class="peaceLine"></b>Vereinbarte Dayton-Linie</div>':'')
   const zoomOpen=$('zoom')?.open
   $('report').innerHTML=`<small>${region|| (n===0?'Rekonstruktion':'Landesansicht')} · ${pos+1} / ${records.length}</small><h2>${title}</h2><p>${body}</p>
-  ${regional?`<p class="hint">Nur die kräftigen Farben im Rahmen gelten für diesen Regionalstand. Ausserhalb liegt die <a target="_blank" rel="noopener" href="${n==='west2'?octSheet:maySource}">Landeskarte (${baseDate})</a> als Orientierung.</p><details id="zoom"><summary>${region} vergrössern</summary>${regionalMap(n,compare,$('townLabels').checked,true)}</details>`:''}
+  ${regional?`<p class="hint">Der Rahmen zeigt die aktuelle regionale Quelle. Die übrigen Flächen stammen aus den jeweils letzten Belegen. Zwischenstände werden nicht interpoliert.</p><details id="zoom"><summary>${region} vergrössern</summary>${regionalMap(n,compare,$('townLabels').checked,true)}</details>`:''}
   <p class="hint">${source}</p><a class="source" href="${link}" target="_blank" rel="noopener">Kartenquelle ansehen ↗</a>
   <h3>Zum Vergleich im Stück</h3><div class="related">${related.map(k=>`<a href="#${k}">${num(k-1)} · ${scenes[k-1][0]}</a>`).join('')}</div>
   <p class="hint">Die Orte im Stück bleiben offen. Zwischen den Kartenständen liegen unterschiedlich lange Zeiträume. Die Linien sind vereinfacht.</p>`

@@ -85,7 +85,7 @@ const sectors={
 }
 // Bezugspunkte: Gradnetz und Srebrenica, Bosansko Grahovo und Glamoč,
 // im Westen u. a. Prijedor, Banja Luka, Ključ und Jajce.
-function regionalMap(key,previous,labels,detail=false,inset=false){
+function regionalMap(key,previous,labels,detail=false,inset=false,active=true){
  const area=sectors[key.slice(0,-1)]
  const [x,y,w,h]=area.box
  const second=key.endsWith('2')
@@ -98,7 +98,7 @@ function regionalMap(key,previous,labels,detail=false,inset=false){
   return `<g transform="translate(${cx} ${cy})"><circle r="${size*.18}" stroke="white" stroke-width="${size/18}"/><text y="${size*.29}" x="${size*(right?-.32:.32)}" style="font-size:${size}px;text-anchor:${right?'end':'start'};stroke-width:${size*.16}">${name}</text></g>`
  }).join('')
  const outside=area===sectors.east?'<path fill="#eeeade" d="M700 360L693 413 711 443 702 456 748 481 764 512 764 360Z"/>':area===sectors.west?'<path fill="#eeeade" d="M178 250H565L512 334 446 333 417 318 385 327 344 307 307 291 264 292 212 322 180 322Z M178 560L232 566 260 649 307 705 343 808 397 866 404 923 488 994 503 1118 593 1210H178Z"/>':''
- const id=inset?'eastInset':detail?'detailSheet':'countrySheet'
+ const id=inset?'eastInset':detail?'detailSheet':'sheet-'+key
  const bounds=`x="${x}" y="${y}" width="${w}" height="${h}"`
  const width=detail?size*.12:1/area.matrix[0]
  const front=`<defs><clipPath id="${id}"><rect ${bounds}/></clipPath></defs>
@@ -109,12 +109,42 @@ function regionalMap(key,previous,labels,detail=false,inset=false){
  ${detail?outside:''}${detail&&labels?markers:''}</g>`
  if(inset)return front
  if(detail)return `<svg class="land war" viewBox="${area.box.join(' ')}" role="img" aria-label="Vergrösserter Frontabschnitt bei ${area.towns[1][0]}">${front}</svg>`
- const base=key==='west2'?'oct':2
  const transform='matrix('+area.matrix.join(' ')+')'
- return `<g opacity=".33">${controlAreas(base)}</g>
- <g clip-path="url(#biHoutline)"><g class="sector" transform="${transform}">${front}</g></g>
- <path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width=".85"/>
- <rect class="coverage" ${bounds} transform="${transform}" fill="none" stroke="#423527" stroke-dasharray="3 2" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`
+ return `<g clip-path="url(#biHoutline)"><g class="sector" data-sector="${key}" transform="${transform}">${front}</g></g>
+ ${active?`<rect class="coverage" ${bounds} transform="${transform}" fill="none" stroke="#423527" stroke-dasharray="3 2" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`:''}`
+}
+
+// Ein kompletter Kartenstand ersetzt alle älteren Teilstände. Überlappende
+// Blätter werden chronologisch gezeichnet, unabhängig von der Reglerrichtung.
+function accumulatedMap(pos,compare){
+ const current=records[pos][0]
+ const october=current==='west2'
+ const base=october?'oct':2
+ const start=october?pos:records.findIndex(row=>row[0]===base)+1
+ const latest=new Map()
+ for(const row of records.slice(start,pos+1)){
+  latest.delete(row[3])
+  latest.set(row[3],row)
+ }
+ const changes={
+  srebrenica:latest.has('Südwesten'),
+  zepa:latest.get('Südwesten')?.[0]==='south2',
+  velika:latest.has('Westbosnien')
+ }
+ // Der Fall der Enklave beendet die Front vom 8. Juli.
+ if(changes.srebrenica)latest.delete('Ostbosnien')
+ const layers=[...latest.values()]
+ const map=controlAreas(base,changes)+layers.map(([key])=>
+  regionalMap(key,key===current&&compare,false,false,false,key===current)
+ ).join('')+`<path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width=".85"/>`
+ const sources=[`<a href="${october?octSheet:maySource}" target="_blank" rel="noopener">Landeskarte · ${october?'20. Oktober':'Ende Mai'}</a>`]
+ for(const [key,,[,date,,,,link],region] of layers){
+  sources.push(`<a href="${link}" target="_blank" rel="noopener">${region} · ${date.split(' 1995')[0]}</a>`)
+ }
+ if(changes.srebrenica)sources.push(`<a href="https://digitallibrary.un.org/record/191398/files/S_1995_987-EN.pdf#page=4" target="_blank" rel="noopener">Srebrenica · 11. Juli${changes.zepa?' und Žepa · 25. Juli':''}</a>`)
+ if(changes.velika)sources.push('<a href="https://www.refworld.org/reference/countryrep/hrw/1996/en/39823" target="_blank" rel="noopener">Velika Kladuša · August</a>')
+ const note=current==='south1'?'Žepa fiel am 25. Juli. Für den Morgen ist die genaue Lage offen. Die Schraffur markiert diese Unsicherheit.':changes.srebrenica?'Die früheren Enklaven Srebrenica und Žepa sind nach ihrer Einnahme nicht mehr als getrennte Gebiete eingezeichnet.':''
+ return {map,sources,note}
 }
 
 // Feste Vergrösserung im freien Südwesten des Kartenrahmens.

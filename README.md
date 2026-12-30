@@ -12,6 +12,8 @@ Notizen und Lesestand werden im lokalen Browserspeicher abgelegt. Vor Gerätewec
 
 Die verschlüsselte Datei ausgabe.js ist öffentlich abrufbar. Der Browser entschlüsselt sie lokal über Web Crypto (PBKDF2-SHA-256 und AES-GCM). Wer das gemeinsame Passwort kennt, kann den Text kopieren. Es gibt keine individuelle Zugangskontrolle.
 
+Unter „Zum Stück“ führt eine kurze Infobox zu Daniela Janjic mit Quellen und einer Lektürefrage zu Szene 9.
+
 ## Redaktion
 
 geschichte.js enthält Zeitleiste, historische Vergleiche und Quellen, lesen.js die Textansicht. szenen.js enthält die Inhalte, buehne.js die SVG-Entwürfe, app.js die Navigation und das Notizbuch. Die Entwürfe schlagen eigene Bühnenlösungen vor. Für Werkangaben und Aufführungsrechte siehe [Rowohlt Theater Verlag](https://www.rowohlt-theaterverlag.de/theaterstueck/gelbe-tage-1874).
@@ -27,7 +29,7 @@ Die Quellen sind bei den jeweiligen Stationen in karten.js verlinkt. umrisse.js 
 
 ## Fronten und Gebietskontrolle
 
-Der Zeitregler zeigt alle 14 Stände im selben Landesausschnitt. Bei den sechs mit ◇ markierten Ständen zeigt der gestrichelte Rahmen die regionale Quelle. Die blasse Landeskarte ausserhalb dient zur Orientierung. Sie zeigt Ende Mai 1995 bzw. für den 20. Oktober die Landeskarte desselben Tages. Die blassen Flächen sind keine Fortschreibung bis zum Reglerdatum. Die Vergleichsfunktion legt den letzten Stand desselben Ausschnitts gepunktet über die Karte. Am 20. Oktober 1995 lassen sich die Quelle für Westbosnien und die landesweite Quelle direkt vergleichen. Die Detailansichten bleiben über „vergrössern“ erreichbar. Bei der letzten Station lässt sich die in Dayton vereinbarte Linie unabhängig davon einblenden.
+Der Zeitregler zeigt alle 14 Stände im selben Landesausschnitt. Bei den sechs mit ◇ markierten Ständen zeigt der gestrichelte Rahmen die regionale Quelle. Ab Ende Mai 1995 übernimmt die Karte den jeweils letzten belegten Verlauf je Gebiet. Wo sich regionale Quellen überschneiden, liegt die neuere oben. Die nächste landesweite Quelle ersetzt die früheren Teilstände. Datierte Links unter der Karte nennen die verwendeten Belege. Sie dokumentieren den letzten bekannten Stand, keine lückenlose Beobachtung. Die Vergleichsfunktion legt den letzten Stand desselben Ausschnitts gepunktet über die Karte. Am 20. Oktober 1995 lassen sich die Quelle für Westbosnien und die landesweite Quelle direkt vergleichen. Die Detailansichten bleiben über „vergrössern“ erreichbar. Bei der letzten Station lässt sich die in Dayton vereinbarte Linie unabhängig davon einblenden.
 
 | Stand | Grundlage |
 | --- | --- |
@@ -41,5 +43,7 @@ Der Zeitregler zeigt alle 14 Stände im selben Landesausschnitt. Bei den sechs m
 | 7. September und 20. Oktober 1995 | [Balkan Battlegrounds, Karte 51](https://commons.wikimedia.org/wiki/File:Map_51_-_Western_Bosnia_-_September-October_1995.jpg), Westbosnien. Die Verbündeten sind zusammengefasst. |
 | 20. Oktober 1995 | [Areas of Control](https://www.loc.gov/item/2009584259/), landesweite Übersicht mit getrennten Kontrollgebieten. |
 | 24. November 1995 | [Dayton Agreement Over Areas of Control](https://www.loc.gov/item/95685686/), Flächen der militärischen Kontrolle und separate Vereinbarungslinie. |
+
+Für die Ostregion berücksichtigt die Darstellung die Einnahme von Srebrenica am 11. Juli und von Žepa am 25. Juli anhand des [UN-Berichts S/1995/987](https://digitallibrary.un.org/record/191398/files/S_1995_987-EN.pdf#page=4). Für den Morgen des 25. Juli bleibt Žepa schraffiert. Ab dem 30. Juli erscheinen beide früheren Enklaven ohne separate Kontrolllinie. Nach der [Niederlage der Kräfte Fikret Abdićs im August](https://www.refworld.org/reference/countryrep/hrw/1996/en/39823) entfällt deren gesonderte Fläche im September. Diese Änderungen entfernen überholte Linien. Sie rekonstruieren keine Tagesfronten.
 
 Die in fronten.js und zwischenstaende.js manuell digitalisierten Polygone bilden die historischen Karten vereinfacht ab. Für beide Zeitpunkte einer Region wird dieselbe affine Transformation benutzt. Die Bezugspunkte sind das Gradnetz um Srebrenica, Bosansko Grahovo und Glamoč sowie mehrere Ortslagen im Westen. Die Hauptkarte behält Massstab und Position bei. Affine Transformationen anhand von Ortslagen passen die Übertragungen in die Übersicht ein. Der Zuschnitt der landesweiten Blätter folgt dem vereinfachten Landesumriss. Die bosnisch-serbisch kontrollierte Fläche bildet den Hintergrund, darüber liegen die übrigen Kontrollgebiete. Die Ränder sind angenäherte Kontrolllinien, auch zwischen Verbündeten. Abweichungen von mehreren Kilometern sind möglich. Kleine Enklaven, Korridore, lokale Akteure und innerstädtische Fronten sind nur eingeschränkt erfasst. Keine Flächenberechnungen oder Schlüsse auf einzelne Gebäude aus der Übersicht ableiten. Es werden keine Zwischenstände interpoliert.

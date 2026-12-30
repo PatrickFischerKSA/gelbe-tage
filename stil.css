@@ -104,3 +104,7 @@ dialog:has(#atlas){width:min(1100px,96vw);max-height:94dvh}
 dialog:has(#frontPanel){height:94dvh;overflow-anchor:none}
 @media(max-width:650px){#scope{min-height:2.7em}#frontPanel .frontHead{min-height:44px}}
 #scope{min-height:2.65em}
+#stand{margin-top:10px;padding:10px 12px;background:#f3efdf;font:13px/1.65 Arial}
+#stand p{margin:5px 0 0}
+.authorBox{background:#f3efdf;padding:18px 20px;border-left:4px solid #ffca19;margin:20px 0}
+.authorBox h3{font:normal 26px/1.15 Georgia;text-transform:none;letter-spacing:-.5px;color:inherit;margin:0}
