@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gelbe Tage · Daniela Janjic</title>
+<link rel="stylesheet" href="stil.css">
+<header><div><a href="#1" class="brand"><i></i>Gelbe Tage</a><nav><button id="list">Szenen</button><button id="info">Zum Stück</button><button id="journal">Notizbuch</button><button id="pdf">PDF öffnen ↗</button></nav></div></header>
+<input hidden type="file" accept="application/pdf" id="file">
+<main>
+<aside><small>Szenenübersicht</small><div id="menu"></div></aside>
+<article>
+<div id="content"></div>
+<section><h2>Deine Lektüre</h2><label for="note" id="question"></label><textarea id="note" rows="4" placeholder="Beobachtung und Textstelle festhalten …"></textarea><div id="status" role="status"></div></section>
+<footer><button id="prev">← Zurück</button><button id="done"></button><button id="next"></button></footer>
+</article>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="Schliessen">×</button></form><div id="body"></div></dialog>
+<script src="szenen.js"></script><script src="buehne.js"></script><script src="app.js"></script></html>
