@@ -80,14 +80,19 @@ $('info').onclick=()=>show(`<small>Daniela Janjic</small><h2>Gelbe Tage</h2>
 <div class="interview">
 <small>Im Gespräch · arttv · 4 Min. 40 Sek.</small>
 <h4>Daniela Janjic über «Gelbe Tage»</h4>
-<p>Der Beitrag verbindet Szenen aus der Inszenierung mit einem Interview. Bei <strong>1:35</strong> und <strong>2:30</strong> ist Janjic selbst zu sehen.</p>
+<p>Der Beitrag verbindet Szenen aus der Inszenierung mit einem Interview. Die drei Aussagen von Janjic könnt ihr unten direkt mit den Szenen vergleichen.</p>
 <button type="button" id="loadInterview">▶ Video von arttv laden</button>
 <a class="source" href="https://arttv.ch/buehne/gelbe-tage/" target="_blank" rel="noopener noreferrer">Beitrag bei arttv öffnen ↗</a>
 </div>
 </section>
+<section class="filmIndex"><h3>Daniela Janjic im Gespräch</h3>
+<p>Wählt eine Szene für den Interviewausschnitt und die Diskussionsfrage. Die Zuordnungen sind Lesevorschläge. Janjic selbst nennt keine Szenennummern.</p>
+${interviews.map(t=>`<div class="talkGroup"><strong>${t.title}</strong>
+${cuts.filter(c=>c.interview===t).map(c=>filmButton(c,true)).join('')}</div>`).join('')}
+</section>
 <section class="filmIndex"><h3>Auf der Bühne · in Filmreihenfolge</h3>
 <p>Wähle eine Stelle, um die Szene mit Video und Beobachtungsauftrag zu öffnen.</p>
-${cuts.map(c=>filmButton(c,true)).join('')}</section>
+${cuts.filter(c=>!c.interview).map(c=>filmButton(c,true)).join('')}</section>
 <h3>Figuren · S. 2</h3>Die Frau (25) und ihr Bruder (21) zählen zu den «hinterhältigen Kartoffeln». Der Mann (26) gehört zu den «verdorbenen Bauern». Die «roten Aggros» treten als dritte Partei ohne eigene Bühnenfigur auf. Die abwertenden Namen legen keine eindeutige Zuordnung zu realen Bevölkerungsgruppen fest.
 <h3>Lesespuren</h3>
 <p>Spiel und Bündnis · <a href="#2">Mannschaften</a> → <a href="#5">Allianz</a> → <a href="#8">Bruch</a></p>

@@ -57,3 +57,11 @@ In „Zum Stück“ ist das [Porträt von Daniela Janjic](https://www.archiv.bur
 Unter „Zum Stück“ stehen die Sprungmarken in Filmreihenfolge. In den Szenen 1, 2, 3, 6, 8 und 15 findet sich jeweils ein kurzer Beobachtungsauftrag. Der Vorspann dient zusätzlich als Bildvergleich zu Szene 3. Die Einteilung folgt dem gesprochenen Dialog und den Schnitten im [arttv-Beitrag](https://arttv.ch/buehne/gelbe-tage/). Die Textfassung und die Bühnenfassung unterscheiden sich teilweise.
 
 Die Zeitangaben in auffuehrung.js beziehen sich auf den 4:40 Minuten langen Originalbeitrag. Die Ausschnitte verwenden die externe Videodatei des arttv-Players mit lokaler Zeitsteuerung. Es wird keine Videokopie veröffentlicht. Die vollständige Reportage bleibt über den offiziellen Player in der Autorinnenbox verfügbar.
+
+### Interview und Diskussion
+
+Drei Passagen aus dem arttv-Interview mit Daniela Janjic sind in „Zum Stück“ und direkt in den Szenen erreichbar. Die Zusammenfassungen sind sinngemäss. Die Zuordnungen und Diskussionsfragen stammen aus der Leseumgebung.
+
+- 1:32 · Vorbehalte des Bruders (Szene 1)
+- 2:20 · Titel und Unbehagen vor, während und nach dem Krieg (Szenen 6 und 14)
+- 3:30 · Wertung und erfundene Gruppennamen (Szenen 2, 8 und 15)

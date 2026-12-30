@@ -128,3 +128,8 @@ dialog:has(#frontPanel){height:94dvh;overflow-anchor:none}
 .filmBar{display:flex;justify-content:space-between}
 #filmStatus:not(:empty){margin-bottom:10px}
 .filmJump[aria-pressed=true] span{background:#ffce24;color:#21211e}
+.talkGroup{margin:18px 0}
+.talkGroup strong{display:block;margin-bottom:5px}
+.filmTask+.discussion{padding-top:16px}
+.discussion .filmJump span,.talkGroup .filmJump span{background:#285954}
+.discussion .filmJump:hover span,.talkGroup .filmJump:hover span,.discussion .filmJump[aria-pressed=true] span{background:#ffce24;color:#21211e}
