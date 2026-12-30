@@ -21,8 +21,9 @@ const situations=[
 const traceMay='matrix(.28575 .00366 -.00052 .28351 89.77 64.19)'
 const trace94='matrix(.44263 -.00248 -.00566 .44086 89.49 72.97)'
 const traceNov='matrix(.29348 .00223 -.00176 .29537 86.82 61.01)'
-const traceColors={a:'#70b7a9',h:'#efc264',s:'#d99189',joint:'url(#joint)',un:'#8ca3cf',west:'#b9a3d2'}
+const traceColors={outside:'#eeeade',other:'#f9f6e6',allies:'#86b6ce',a:'#70b7a9',h:'#efc264',s:'#d99189',joint:'url(#joint)',un:'#8ca3cf',west:'#b9a3d2'}
 function controlAreas(n){
+ if(typeof n==="string")return nationalLayer(n)
  const poly=(party,d)=>`<path fill="${traceColors[party]}" d="${d}" stroke="#493934" stroke-width=".65" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
  let layers=''
  if(n===0||n===2){
@@ -48,43 +49,63 @@ function controlAreas(n){
  return `<defs><clipPath id="biHoutline"><path d="${outlines.BIH}"/></clipPath><pattern id="joint" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#70b7a9"/><rect width="9" height="18" fill="#efc264"/></pattern></defs><g clip-path="url(#biHoutline)"><path d="${outlines.BIH}" fill="${traceColors.s}"/><g transform="${[traceMay,trace94,traceMay,traceNov][n]}">${layers}</g></g><path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width="1"/>`
 }
 function frontPanel(initial){
- const width=situations.length-1
+ const width=records.length-1
  return `<div id="frontPanel">
  <div class="frontHead"><label for="warTime">Gebietskontrolle</label><output for="warTime" id="when"></output></div>
  <input id="warTime" type="range" min="0" max="${width}" step="1" value="${initial}">
- <div class="ticks">${situations.map(([label],n)=>`<button data-snap="${n}">${label}</button>`).join('')}</div>
+ <div class="ticks">${records.map(([key,station,[label,date],region],n)=>`<button data-snap="${n}" title="${date}" aria-label="${date}">${label}${region?' ◇':''}</button>`).join('')}</div>
+ <div class="scope" id="scope"></div>
  <div class="panes"><div>
  <div class="geo" id="field"></div>
  <div id="parties"></div>
  <div class="toggles"><label><input type="checkbox" checked id="townLabels"> Orte</label>
- <label><input type="checkbox" id="prior"> Vorherige Linien</label>
+ <label><input type="checkbox" id="prior"> <span id="compareLabel">Vorherige Linien</span></label>
  <label id="peace"><input type="checkbox" checked id="dayton"> Dayton-Linie</label></div>
  </div><div class="story" id="report" aria-live="polite"></div></div>
- <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen vier Quellenständen. Die Zeitabstände sind unterschiedlich. Für 1992 fehlt hier eine belastbare landesweite Momentaufnahme. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
+ <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen datierten Kartenblättern mit unterschiedlich langen Zeitabständen. ◇ markiert regionale Ausschnitte mit eigenem Massstab. Der gelbe Punkt in der Übersicht zeigt ihre ungefähre Lage. Vergleiche beziehen sich jeweils auf den letzten Stand desselben Ausschnitts. Kleine Unterschiede können durch den Quellenwechsel entstehen. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
  <p>Die Flächen sind aus historischen Karten von Hand übertragen und an Ortslagen der heutigen Übersicht angepasst. Kleine Enklaven, Korridore und geteilte Städte sind nur näherungsweise erfasst. Die Quellen fassen mehrere Verbände zusammen, darunter kroatische Kräfte im Herbst 1995. Die Mai-Karte kennzeichnet bei Velika Kladuša ein Gebiet unter gemeinsamer Kontrolle von Krajina-Serben und lokalen Abspaltern. Andere Blätter differenzieren dort weniger stark. Die Farben geben weder die Bevölkerungszusammensetzung noch völkerrechtliche Grenzen an.</p>
  <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/" target="_blank" rel="noopener">Landesumriss · Natural Earth ↗</a></details></div>`
 }
 function activateFront(){
  const range=$('warTime')
  const draw=()=>{
-  const n=Number(range.value)
-  const [,date,title,body,source,link,related]=situations[n]
+  const pos=Number(range.value)
+  const [n,station,[,date,title,body,source,link,related],region]=records[pos]
+  const earlier=records.slice(0,pos).reverse().find(r=>r[3]===region)
+  const simple=['jun92','nov92','nov93'].includes(n)
+  const regional=Boolean(region)
   $('when').textContent=date
+  $('scope').textContent=region?'◇ Regionalansicht · '+region:'Landesansicht · ◇ markiert regionale Ausschnitte'
   range.setAttribute('aria-valuetext',date)
-  document.querySelectorAll('[data-snap]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.snap)===n))
-  $('prior').disabled=n===0
+  document.querySelectorAll('[data-snap]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.snap)===pos))
+  $('prior').disabled=!earlier
+  $('compareLabel').textContent=earlier?'Vergleich mit '+earlier[2][1]:'Erster Stand dieses Ausschnitts'
+  $('prior').parentElement.hidden=!earlier
   $('peace').hidden=n!==3
-  const names={...towns,'Sarajevo':[18.41,43.86,8,4],'Livno':[17.01,43.83,-8,4],'Banja Luka':[17.19,44.77,0,12],'Brčko':[18.81,44.87,8,-3]}
+  const names={...towns,...(n==='nov93'?{'Vitez':[17.79,44.15,-6,2],'Maglaj':[18.1,44.55,-4,13]}:{}),...(simple&&n!=='nov93'?{'Jajce':[17.27,44.34,-7,2]}:{}),'Sarajevo':[18.41,43.86,8,4],'Livno':[17.01,43.83,-8,4],'Banja Luka':[17.19,44.77,0,12],'Brčko':[18.81,44.87,8,-3]}
   const markers=Object.entries(names).map(([name,[x,y,dx,dy]])=>`<g transform="translate(${(x-13)*52} ${(47-y)*72})"><circle r="2" stroke="white" stroke-width=".7"/><text x="${dx}" y="${dy}" style="text-anchor:${dx<0?'end':dx?'start':'middle'}">${name}</text></g>`).join('')
-  const prior=n&&$('prior').checked?`<g class="old">${controlAreas(n-1).replaceAll('biHoutline','oldOutline').replaceAll('joint','oldJoint')}</g>`:''
-  $('field').innerHTML=`<svg viewBox="102 103 293 231" class="land war" role="img" aria-label="Kontrollgebiete, ${date}. ${title}">${controlAreas(n)}${prior}${$('townLabels').checked?markers:''}</svg>`
+  const compare=earlier&&$('prior').checked
+  const prior=compare&&!regional?`<g class="old">${controlAreas(earlier[0]).replaceAll('biHoutline','oldOutline').replaceAll('joint','oldJoint')}</g>`:''
+  $('field').innerHTML=regional?regionalMap(n,compare,$('townLabels').checked):`<svg viewBox="102 103 293 231" class="land war" role="img" aria-label="Kontrollgebiete, ${date}. ${title}">${controlAreas(n)}${prior}${$('townLabels').checked?markers:''}</svg>`
   if(n===3)$('field').querySelector('.daytonLine').style.display=$('dayton').checked?'':'none'
-  $('parties').innerHTML=[['s','Bosnisch-serbische Kräfte (VRS)'],['a','Armee der Republik Bosnien und Herzegowina (ARBiH)'],['h','Kroatische Kräfte (HVO u. a.)'],...(n===0?[['joint','Frühere gemeinsame Kontrolle von ARBiH und HVO']]:n===3?[]:[['un','UN-Patrouillengebiet']]),...(n===2?[['west','Krajina-Serben und lokale Abspalter um Velika Kladuša']]:[])].map(([key,t])=>`<div><b style="background:${key==='joint'?'repeating-linear-gradient(45deg,#70b7a9 0 4px,#efc264 4px 8px)':traceColors[key]}"></b>${t}</div>`).join('')+
-  '<div><b class="edge"></b>Kontrolllinie, teils Front</div>'+(prior?'<div><b class="past"></b>Vergleich · '+situations[n-1][1]+'</div>':'')+(n===3&&$('dayton').checked?'<div><b class="peaceLine"></b>Vereinbarte Dayton-Linie</div>':'')
-  $('report').innerHTML=`<small>${n===0?'Rekonstruktion':'Lagekarte'} · ${n+1} / 4</small><h2>${title}</h2><p>${body}</p>
+  const items=[['s',simple?'Serbisch kontrolliert':region==='Südwesten'?'Bosnisch-serbische und Krajina-serbische Kräfte':'Bosnisch-serbische Kräfte (VRS)']]
+  if(simple)items.push(['other','Übrige Gebiete · keine durchgehende Zuordnung'])
+  else if(region==='Westbosnien'||region==='Ostbosnien')items.push(['allies','Regierungsarmee und kroatische Verbündete'])
+  else if(region==='Südwesten')items.push(['h','Kroatische Armee (HV) und HVO'])
+  else{
+   items.push(['a','Armee der Republik Bosnien und Herzegowina (ARBiH)'])
+   if(!region)items.push(['h','Kroatische Kräfte (HVO u. a.)'])
+   if(n===0)items.push(['joint','Frühere gemeinsame Kontrolle von ARBiH und HVO'])
+   if(n===1||n===2||n==='oct')items.push(['un','UN-Patrouillengebiet'])
+   if(n===2)items.push(['west','Krajina-Serben und lokale Abspalter um Velika Kladuša'])
+  }
+  if(region==='Westbosnien'||region==='Ostbosnien')items.push(['outside','Ausserhalb des dargestellten Frontabschnitts'])
+  $('parties').innerHTML=items.map(([key,t])=>`<div><b style="background:${key==='joint'?'repeating-linear-gradient(45deg,#70b7a9 0 4px,#efc264 4px 8px)':traceColors[key]}"></b>${t}</div>`).join('')+
+  '<div><b class="edge"></b>Kontrolllinie, teils Front</div>'+(n==='nov93'?'<div><b class="peaceLine"></b>Front zwischen HVO und Regierungsarmee (Auswahl)</div>':'')+(compare?'<div><b class="past"></b>Vergleich · '+earlier[2][1]+'</div>':'')+(n===3&&$('dayton').checked?'<div><b class="peaceLine"></b>Vereinbarte Dayton-Linie</div>':'')
+  $('report').innerHTML=`<small>${region|| (n===0?'Rekonstruktion':'Landesansicht')} · ${pos+1} / ${records.length}</small><h2>${title}</h2><p>${body}</p>
   <p class="hint">${source}</p><a class="source" href="${link}" target="_blank" rel="noopener">Kartenquelle ansehen ↗</a>
   <h3>Zum Vergleich im Stück</h3><div class="related">${related.map(k=>`<a href="#${k}">${num(k-1)} · ${scenes[k-1][0]}</a>`).join('')}</div>
-  <p class="hint">Die Orte im Stück bleiben offen. Zwischen den Kartenständen liegen unterschiedlich lange Zeiträume. Die Linien sind vereinfacht.</p>`
+  <p class="hint">${region?'Regionaler Ausschnitt mit eigenem Massstab. ':''}Die Orte im Stück bleiben offen. Zwischen den Kartenständen liegen unterschiedlich lange Zeiträume. Die Linien sind vereinfacht.</p>`
  }
  $('frontPanel').oninput=draw
  $('frontPanel').onclick=e=>{if(e.target.hasAttribute('data-snap')){range.value=e.target.dataset.snap;draw()}}

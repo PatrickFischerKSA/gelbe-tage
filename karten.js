@@ -81,7 +81,7 @@ function atlas(type,step){
  const legend=type?(step===5?'Gelb zeigt das Staatsgebiet.':'Gelbe Punkte markieren die Orte dieser Station. Andere Orte lassen sich ebenfalls auswählen.'):'<i></i> Gemeinsamer Staat &nbsp; <i></i> Trennung in dieser Phase &nbsp; <i></i> Bereits ausgetreten'
  const html=`<div id="atlas"><small>Historische Karten</small>
  <div class="switches">${controls(['Zerfall Jugoslawiens','Bosnienkrieg · Ereignisse','Bosnienkrieg · Fronten'],'map',type)}</div>
- ${type===2?frontPanel([0,0,0,1,2,3][step]):`<div class="years">${controls(periods[type].map(r=>r[0]),'time',step)}</div>
+ ${type===2?frontPanel([0,1,3,4,6,13][step]):`<div class="years">${controls(periods[type].map(r=>r[0]),'time',step)}</div>
  <div class="panes"><div><div class="geo">${geography(type,step)}</div>
  <div class="key">${legend}</div>
  <p class="hint">${type?'Wähle eine Stadt für die nächste zugehörige Station. Die Karte zeigt ausgewählte Ereignisse. Unter „Bosnienkrieg · Fronten“ kannst du die Kontrollgebiete mit dem Zeitregler vergleichen.':'Wähle eine Republik für den Zeitpunkt der Trennung. Die Farben zeigen politische Schritte, unabhängig von militärischer Kontrolle und internationaler Anerkennung.'}</p></div>
@@ -98,7 +98,7 @@ function atlas(type,step){
   const target=e.target.closest('[data-map],[data-time]')
   if(!target)return
   const next=target.dataset.map===undefined?type:Number(target.dataset.map)
-  const time=target.dataset.time===undefined?(next===2?(type===1?step:sceneMaps[index][0]===1?sceneMaps[index][1]:0):next===1&&type===2?[1,3,4,5][Number($('warTime').value)]:sceneMaps[index][0]===next?sceneMaps[index][1]:0):Number(target.dataset.time)
+  const time=target.dataset.time===undefined?(next===2?(type===1?step:sceneMaps[index][0]===1?sceneMaps[index][1]:0):next===1&&type===2?records[Number($('warTime').value)][1]:sceneMaps[index][0]===next?sceneMaps[index][1]:0):Number(target.dataset.time)
   atlas(next,time)
   document.querySelector('#warTime,.years [aria-pressed=true]').focus({preventScroll:true})
  }
