@@ -34,10 +34,10 @@ function historic(n){
 }
 function historyCard(i){
  const [n,q]=bridges[i]
- return `<section class="context"><small>Historischer Vergleich · Bosnien und Herzegowina</small>${historic(n)}<p>${q}</p><button type="button" onclick="openHistory()">Ganze Zeitleiste ↗</button></section>`
+ return `<section class="context"><small>Historischer Vergleich · Bosnien und Herzegowina</small>${historic(n)}<p>${q}</p>${mapButton(i)}<button type="button" onclick="openHistory()">Ganze Zeitleiste ↗</button></section>`
 }
 function openHistory(){
- show('<small>Historischer Kontext</small><h2>Vom Zerfall Jugoslawiens bis zur Premiere</h2><p>'+frame+'</p><p>«Bosnisch» bezeichnet hier den Bezug zum Land. «Bosniakisch» bezeichnet die Zugehörigkeit zu einer seiner Bevölkerungsgruppen. Aus dieser Bezeichnung allein lässt sich die religiöse Praxis einer Person nicht ableiten.</p>'+timeline.map((_,n)=>historic(n)).join(''))
+ show('<small>Historischer Kontext</small><h2>Vom Zerfall Jugoslawiens bis zur Premiere</h2><p>'+frame+'</p>'+mapButton(index)+'<p>«Bosnisch» bezeichnet hier den Bezug zum Land. «Bosniakisch» bezeichnet die Zugehörigkeit zu einer seiner Bevölkerungsgruppen. Aus dieser Bezeichnung allein lässt sich die religiöse Praxis einer Person nicht ableiten.</p>'+timeline.map((_,n)=>historic(n)).join(''))
  $('body').querySelectorAll('details')[bridges[index][0]].open=true
 }
 document.getElementById('historyBtn').onclick=openHistory

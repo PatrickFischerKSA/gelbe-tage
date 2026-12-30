@@ -35,7 +35,7 @@ function render(){
  window.scrollTo(0,0)
 }
 function show(html){$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
-$('modal').onclick=e=>{if(e.target.closest('a'))$('modal').close()}
+$('modal').onclick=e=>{if(e.target.closest('a[href^="#"]'))$('modal').close()}
 $('list').onclick=()=>show('<h2>Alle Szenen</h2><div class="links">'+menu()+'</div>')
 $('note').oninput=()=>{data[index].text=$('note').value;persist()}
 $('done').onclick=()=>{data[index].done=!data[index].done;persist();progress()}

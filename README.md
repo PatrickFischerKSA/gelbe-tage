@@ -15,3 +15,12 @@ Die verschlüsselte Datei ausgabe.js ist öffentlich abrufbar. Der Browser entsc
 ## Redaktion
 
 geschichte.js enthält Zeitleiste, historische Vergleiche und Quellen, lesen.js die Textansicht. szenen.js enthält die Inhalte, buehne.js die SVG-Entwürfe, app.js die Navigation und das Notizbuch. Die Entwürfe schlagen eigene Bühnenlösungen vor. Für Werkangaben und Aufführungsrechte siehe [Rowohlt Theater Verlag](https://www.rowohlt-theaterverlag.de/theaterstueck/gelbe-tage-1874).
+
+## Interaktive Karten
+
+„Karten“ öffnet die zur jeweiligen Szene passende Zeitstation. Über die Jahresleiste, die Republiken oder die Städte lassen sich andere Stationen ansteuern. Ein Klick auf einen Szenentitel führt zurück zur Lektüre.
+
+- Zerfall Jugoslawiens in fünf Schritten von 1990 bis 2006. Die vereinfachten heutigen Länderumrisse dienen als Annäherung an die damaligen Republikgrenzen. Kosovo ist bis 1992 in Serbien einbezogen und 2006 als Gebiet unter UN-Verwaltung markiert.
+- Bosnienkrieg in sechs Stationen von 1992 bis 1995. Die Ortsmarken stehen für ausgewählte Ereignisse. Sie zeigen weder Frontlinien noch den räumlichen Umfang der UN-Schutzzonen.
+
+Die Quellen sind bei den jeweiligen Stationen in karten.js verlinkt. umrisse.js enthält lokal gespeicherte Vektorpfade aus [Natural Earth, Admin 0, 1:50 Mio.](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/). Die Karten benötigen keinen externen Kartendienst.

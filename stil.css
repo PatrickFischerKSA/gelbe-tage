@@ -36,3 +36,33 @@ summary{cursor:pointer;font:bold 15px/1.5 Arial}
 @media(min-width:1500px){aside{display:block;width:auto}main{grid-template-columns:234px 1fr 1.06fr;gap:2.3%}#list{display:none}}
 @media(max-width:950px){header>div{height:auto;flex-direction:column;padding:12px 0;gap:8px}nav{width:100%;flex-wrap:wrap;justify-content:center}nav button{padding:10px}#pdf{margin:0}.hero{display:block;padding:0}.hero>div{width:100%;padding:20px 20px 0}.hero svg{width:100%}}
 @media(max-width:730px){main{display:block}#reader{position:static;margin-bottom:20px}#script{height:62dvh;font-size:17px}nav button{padding:8px}#access{padding:18px}#access p{margin:8px 0}#error:empty{margin:0}}
+
+/* Historische Karten */
+dialog:has(#atlas){width:min(1100px,96vw);max-height:94dvh}
+.mapLink,.switches [aria-pressed=true]{background:#22231e;color:#fff}
+.mapLink:hover,.switches [aria-pressed=true]:hover{background:#48493e}
+.switches,.years,.related,.mapfoot{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.switches button{font-size:16px}
+.years{border-block:1px solid #d2d0c3;margin:14px 0;padding:8px 0}
+.years button{flex:auto;padding:9px}
+.years [aria-pressed=true]{background:#ffcf27}
+.panes{display:grid;grid-template-columns:1.26fr 1fr;gap:28px}
+.geo{background:#f2f0e5;overflow:hidden}
+.land{display:block;width:100%;max-height:49vh}
+.land text{font:bold 16px Arial;fill:#25251e;text-anchor:middle;paint-order:stroke;stroke:#faf9f3;stroke-width:3;stroke-linejoin:round}
+.land.war text{font-size:10px;stroke-width:2}
+.land .sea{font:italic 19px Georgia;fill:#757461;stroke:none}
+.land [data-time]{cursor:pointer}
+.land g[data-time]:hover path,.land g[data-time]:hover circle:last-of-type{fill:#ffae24}
+.land [data-time]:hover text,.land text[data-time]:hover{fill:#913f05}
+#atlas .key,#atlas .hint,.mapfoot a{font:13px/1.45 Arial;color:#555549}
+.key{margin:10px 0}
+.key i{display:inline-block;height:12px;width:12px;background:#e0ded0;border-radius:2px;border:1px solid #827f70}
+.key i:nth-child(2){background:#ffcc23}.key i:nth-child(3){background:#a7cabe}
+.story{padding:10px 0}
+.related a{padding:6px 9px;background:#ece9db;font:14px Arial;border-radius:3px;text-decoration:none}
+.related a[aria-current],.related a:hover{background:#ffcf27}
+.mapfoot{justify-content:space-between;border-top:1px solid #d2d0c3;padding-top:8px}
+@media(max-width:1100px){nav button{padding-inline:9px}}
+@media(max-width:800px){.panes{display:block}.land{max-height:none}.switches button{font-size:14px;padding:8px}.years button{padding:8px 5px}.mapfoot a{order:3;width:100%;text-align:center}dialog:has(#atlas){padding:14px}.story{padding-top:6px}}
+.land.war text.neighbor{fill:#746f61;font:7px Arial;letter-spacing:1px;stroke:none}
