@@ -62,7 +62,7 @@ function frontPanel(initial){
  <label><input type="checkbox" id="prior"> <span id="compareLabel">Vorherige Linien</span></label>
  <label id="peace"><input type="checkbox" checked id="dayton"> Dayton-Linie</label></div>
  </div><div class="story" id="report" aria-live="polite"></div></div>
- <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen datierten Kartenblättern mit unterschiedlich langen Zeitabständen. ◇ markiert regionale Ausschnitte mit eigenem Massstab. Der gelbe Punkt in der Übersicht zeigt ihre ungefähre Lage. Vergleiche beziehen sich jeweils auf den letzten Stand desselben Ausschnitts. Kleine Unterschiede können durch den Quellenwechsel entstehen. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
+ <details><summary>Wie genau sind die Linien?</summary><p>Der Regler springt zwischen datierten Kartenblättern mit unterschiedlich langen Zeitabständen. ◇ bezeichnet eine regionale Quelle. Der gestrichelte Rahmen zeigt, wo ihre Daten in die Landeskarte eingepasst sind. Die blassen Flächen ausserhalb zeigen die datierte Landeskarte zur Orientierung und belegen keine unveränderte Kontrolle. Vergleiche beziehen sich auf den letzten Stand derselben Region oder auf die vorherige landesweite Quelle. Kleine Unterschiede können durch den Quellenwechsel entstehen. Die Linien folgen den Rändern militärischer Kontrollgebiete und zeigen keine einzelnen Truppenstellungen. Auch zwischen verbündeten Kräften gab es Gebietsgrenzen.</p>
  <p>Die Flächen sind aus historischen Karten von Hand übertragen und an Ortslagen der heutigen Übersicht angepasst. Kleine Enklaven, Korridore und geteilte Städte sind nur näherungsweise erfasst. Die Quellen fassen mehrere Verbände zusammen, darunter kroatische Kräfte im Herbst 1995. Die Mai-Karte kennzeichnet bei Velika Kladuša ein Gebiet unter gemeinsamer Kontrolle von Krajina-Serben und lokalen Abspaltern. Andere Blätter differenzieren dort weniger stark. Die Farben geben weder die Bevölkerungszusammensetzung noch völkerrechtliche Grenzen an.</p>
  <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/" target="_blank" rel="noopener">Landesumriss · Natural Earth ↗</a></details></div>`
 }
@@ -74,38 +74,46 @@ function activateFront(){
   const earlier=records.slice(0,pos).reverse().find(r=>r[3]===region)
   const simple=['jun92','nov92','nov93'].includes(n)
   const regional=Boolean(region)
+  const baseDate=n==='west2'?'20. Oktober 1995':'Ende Mai 1995'
   $('when').textContent=date
-  $('scope').textContent=region?'◇ Regionalansicht · '+region:'Landesansicht · ◇ markiert regionale Ausschnitte'
+  $('scope').textContent=region?'◇ '+region+' · Blasse Flächen · '+baseDate:'Landeskarte · ◇ kennzeichnet regionale Ergänzungen'
   range.setAttribute('aria-valuetext',date)
   document.querySelectorAll('[data-snap]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.snap)===pos))
   $('prior').disabled=!earlier
   $('compareLabel').textContent=earlier?'Vergleich mit '+earlier[2][1]:'Erster Stand dieses Ausschnitts'
   $('prior').parentElement.hidden=!earlier
   $('peace').hidden=n!==3
-  const names={...towns,...(n==='nov93'?{'Vitez':[17.79,44.15,-6,2],'Maglaj':[18.1,44.55,-4,13]}:{}),...(simple&&n!=='nov93'?{'Jajce':[17.27,44.34,-7,2]}:{}),'Sarajevo':[18.41,43.86,8,4],'Livno':[17.01,43.83,-8,4],'Banja Luka':[17.19,44.77,0,12],'Brčko':[18.81,44.87,8,-3]}
-  const markers=Object.entries(names).map(([name,[x,y,dx,dy]])=>`<g transform="translate(${(x-13)*52} ${(47-y)*72})"><circle r="2" stroke="white" stroke-width=".7"/><text x="${dx}" y="${dy}" style="text-anchor:${dx<0?'end':dx?'start':'middle'}">${name}</text></g>`).join('')
+  const more=region==='Westbosnien'?{'Ključ':[16.77,44.54,-6,0],'Drvar':[16.38,44.37,-5,4],'Jajce':[17.27,44.34,6,4]}:region==='Südwesten'?{'Bosansko Grahovo':[16.36,44.18,-7,-2],'Glamoč':[16.85,44.045,7,1]}:{}
+  const names={...towns,...more,...(n==='nov93'?{'Vitez':[17.79,44.15,-6,2],'Maglaj':[18.1,44.55,-4,13]}:{}),...(simple&&n!=='nov93'?{'Jajce':[17.27,44.34,-7,2]}:{}),'Sarajevo':[18.41,43.86,8,4],'Livno':[17.01,43.83,-8,4],'Banja Luka':[17.19,44.77,0,12],'Brčko':[18.81,44.87,8,-3]}
+  if(region==='Ostbosnien'){
+   names.Srebrenica=[19.30,44.11,11,-3]
+   names.Žepa=[19.13,43.95,18,9]
+  }
+  const markers=Object.entries(names).map(([name,[x,y,dx,dy]])=>`<g transform="translate(${(x-13)*52} ${(47-y)*72})"><circle r="${regional?1.35:2}" stroke="white" stroke-width=".7"/><text x="${dx}" y="${dy}" style="text-anchor:${dx<0?'end':dx?'start':'middle'}">${name==='Bosansko Grahovo'?'Bosansko<tspan x="-7" dy="10">Grahovo</tspan>':name}</text></g>`).join('')
   const compare=earlier&&$('prior').checked
   const prior=compare&&!regional?`<g class="old">${controlAreas(earlier[0]).replaceAll('biHoutline','oldOutline').replaceAll('joint','oldJoint')}</g>`:''
-  $('field').innerHTML=regional?regionalMap(n,compare,$('townLabels').checked):`<svg viewBox="102 103 293 231" class="land war" role="img" aria-label="Kontrollgebiete, ${date}. ${title}">${controlAreas(n)}${prior}${$('townLabels').checked?markers:''}</svg>`
+  const layer=regional?regionalMap(n,compare,false):controlAreas(n)
+  const inset=region==='Ostbosnien'?eastInset(n,compare,$('townLabels').checked):''
+  $('field').innerHTML=`<svg viewBox="102 103 293 231" class="land war" role="img" aria-label="Kontrollgebiete, ${date}. ${title}">${layer}${prior}${inset}${$('townLabels').checked?markers:''}</svg>`
   if(n===3)$('field').querySelector('.daytonLine').style.display=$('dayton').checked?'':'none'
-  const items=[['s',simple?'Serbisch kontrolliert':region==='Südwesten'?'Bosnisch-serbische und Krajina-serbische Kräfte':'Bosnisch-serbische Kräfte (VRS)']]
+  const items=[['s',simple?'Serbisch kontrolliert':'Bosnisch-serbische Kräfte (VRS)']]
   if(simple)items.push(['other','Übrige Gebiete · keine durchgehende Zuordnung'])
-  else if(region==='Westbosnien'||region==='Ostbosnien')items.push(['allies','Regierungsarmee und kroatische Verbündete'])
-  else if(region==='Südwesten')items.push(['h','Kroatische Armee (HV) und HVO'])
   else{
-   items.push(['a','Armee der Republik Bosnien und Herzegowina (ARBiH)'])
-   if(!region)items.push(['h','Kroatische Kräfte (HVO u. a.)'])
+   items.push(['a','Armee der Republik Bosnien und Herzegowina (ARBiH)'],['h','Kroatische Kräfte (HVO u. a.)'])
+   if(region==='Westbosnien')items.push(['allies','Regierungsarmee und kroatische Verbündete'])
    if(n===0)items.push(['joint','Frühere gemeinsame Kontrolle von ARBiH und HVO'])
-   if(n===1||n===2||n==='oct')items.push(['un','UN-Patrouillengebiet'])
-   if(n===2)items.push(['west','Krajina-Serben und lokale Abspalter um Velika Kladuša'])
+   if(n===1||n===2||n==='oct'||regional)items.push(['un','UN-Patrouillengebiet'])
+   if(n===2||(regional&&n!=='west2'&&n!=='west1'))items.push(['west','Krajina-Serben und lokale Abspalter um Velika Kladuša'])
   }
-  if(region==='Westbosnien'||region==='Ostbosnien')items.push(['outside','Ausserhalb des dargestellten Frontabschnitts'])
   $('parties').innerHTML=items.map(([key,t])=>`<div><b style="background:${key==='joint'?'repeating-linear-gradient(45deg,#70b7a9 0 4px,#efc264 4px 8px)':traceColors[key]}"></b>${t}</div>`).join('')+
-  '<div><b class="edge"></b>Kontrolllinie, teils Front</div>'+(n==='nov93'?'<div><b class="peaceLine"></b>Front zwischen HVO und Regierungsarmee (Auswahl)</div>':'')+(compare?'<div><b class="past"></b>Vergleich · '+earlier[2][1]+'</div>':'')+(n===3&&$('dayton').checked?'<div><b class="peaceLine"></b>Vereinbarte Dayton-Linie</div>':'')
+  '<div><b class="edge"></b>Kontrolllinie, teils Front</div>'+(regional?'<div><b class="frameKey"></b>Bereich der regionalen Quelle</div>':'')+(n==='nov93'?'<div><b class="peaceLine"></b>Front zwischen HVO und Regierungsarmee (Auswahl)</div>':'')+(compare?'<div><b class="past"></b>Vergleich · '+earlier[2][1]+'</div>':'')+(n===3&&$('dayton').checked?'<div><b class="peaceLine"></b>Vereinbarte Dayton-Linie</div>':'')
+  const zoomOpen=$('zoom')?.open
   $('report').innerHTML=`<small>${region|| (n===0?'Rekonstruktion':'Landesansicht')} · ${pos+1} / ${records.length}</small><h2>${title}</h2><p>${body}</p>
+  ${regional?`<p class="hint">Nur die kräftigen Farben im Rahmen gelten für diesen Regionalstand. Ausserhalb liegt die <a target="_blank" rel="noopener" href="${n==='west2'?octSheet:maySource}">Landeskarte (${baseDate})</a> als Orientierung.</p><details id="zoom"><summary>${region} vergrössern</summary>${regionalMap(n,compare,$('townLabels').checked,true)}</details>`:''}
   <p class="hint">${source}</p><a class="source" href="${link}" target="_blank" rel="noopener">Kartenquelle ansehen ↗</a>
   <h3>Zum Vergleich im Stück</h3><div class="related">${related.map(k=>`<a href="#${k}">${num(k-1)} · ${scenes[k-1][0]}</a>`).join('')}</div>
-  <p class="hint">${region?'Regionaler Ausschnitt mit eigenem Massstab. ':''}Die Orte im Stück bleiben offen. Zwischen den Kartenständen liegen unterschiedlich lange Zeiträume. Die Linien sind vereinfacht.</p>`
+  <p class="hint">Die Orte im Stück bleiben offen. Zwischen den Kartenständen liegen unterschiedlich lange Zeiträume. Die Linien sind vereinfacht.</p>`
+  if(regional&&zoomOpen)$('zoom').open=true
  }
  $('frontPanel').oninput=draw
  $('frontPanel').onclick=e=>{if(e.target.hasAttribute('data-snap')){range.value=e.target.dataset.snap;draw()}}

@@ -1,5 +1,5 @@
 // Quellenkoordinaten und Metadaten. Die nationalen Blätter werden in die
-// Übersicht eingepasst. Regionalpaare bleiben im selben lokalen Kartenrahmen.
+// Übersicht eingepasst. Jedes Regionalpaar verwendet dieselbe Einpassung für beide Stände.
 const durham='https://dur.ac.uk/media/durham-university/research-/research-centres/ibru-centre-for-borders-research/maps-and-databases/publications-database/boundary--territory-briefings/btb_1-3.pdf#page='
 const commons='https://commons.wikimedia.org/wiki/File:'
 const eastSheet=commons+'Map_61_-_Bosnia_-_Srebrenica_%26_Zepa,_July_1995.jpg'
@@ -63,27 +63,29 @@ function nationalLayer(key){
 }
 const sectors={
  east:{
-  box:[251,360,513,405],pin:[327,208],color:'a',
+  box:[251,360,513,405],matrix:[.035,0,0,.0344,306.6,187.2],color:'a',
   towns:[['Bratunac',657,453],['Potočari',576,518],['Srebrenica',611,622],['Bučje',514,689],['Nova Kasaba',326,393]],
   start:'M498 684L477 676 467 663 457 662 448 649 411 647 399 600 383 574 390 559 444 524 437 487 449 469 480 458 531 454 563 435 598 441 629 470 671 503 679 574 664 642 667 675',
   ends:['L663 704 646 723 608 727 566 719 518 697Z','L625 669 595 680 556 675 522 672Z']
  },
  south:{
-  box:[300,-24,1350,1035],pin:[186,206],color:'h',
+  box:[300,-24,1350,1035],matrix:[.03325,0,0,.033,158.5,195.9],color:'h',
   towns:[['Bosansko Grahovo',490,221],['Glamoč',1251,509],['Popovići',1010,271],['Gubin',1076,821]],
   start:'M646 520L625 446 632 419 681 367 707 370 738 404 773 363 813 288 825 254 849 224 854 196 879 200 910 223 970 247 962 296 974 344 992 404 981 433 1018 512 1039 563 1096 595 1169 599 1219 646 1306 802 1346 810 1556 750 1611 728 1620 711 1750 665',
   ends:['L1750 1180 711 1180 692 1061 783 961 896 887 821 834 742 828 675 774 648 700 650 660 698 620 669 591Z',
    'L1750 1180 711 1180 692 1061 783 961 896 887 821 834 742 828 675 774 648 700 650 660 698 620 669 591 646 520 535 518 422 392 370 382 345 315 332 219 351 132 434 34 475 28 676 96 718 98 812 127 902 144 967 123 1126 100 1237 116 1272 154 1439 351 1604 420 1675 511 1691 556 1750 599Z']
  },
  west:{
-  box:[178,250,1250,960],pin:[189,173],color:'allies',
+  box:[178,250,1250,960],matrix:[.0843,-.001,.00035,.08222,130.35,116.96],color:'allies',
   towns:[['Prijedor',743,356],['Banja Luka',1035,542],['Sanski Most',710,559],['Ključ',774,747],['Jajce',1087,916],['Drvar',534,888],['Bosanska Krupa',394,437]],
   start:'M0 0H509V334',
   ends:['L467 349 417 355 418 377 390 402 399 436 327 474 286 489 281 529 229 568 0 568Z M0 866L397 866 473 896 503 939 582 989 625 1001 668 1028 761 1011 823 1014 881 1089 963 1134 1016 1201 1096 1186 1126 1101 1170 1110 1190 1115 1241 1063 1242 1026 1272 984 1237 962 1293 947 1306 897 1500 812 1500 1400 0 1400Z',
  'L586 361 613 455 676 465 778 530 765 592 826 626 847 699 872 738 915 729 986 736 1023 727 1070 813 1121 814 1166 830 1223 890 1267 908 1341 880 1500 812 1500 1400 0 1400Z']
  }
 }
-function regionalMap(key,previous,labels){
+// Bezugspunkte: Gradnetz und Srebrenica, Bosansko Grahovo und Glamoč,
+// im Westen u. a. Prijedor, Banja Luka, Ključ und Jajce.
+function regionalMap(key,previous,labels,detail=false,inset=false){
  const area=sectors[key.slice(0,-1)]
  const [x,y,w,h]=area.box
  const second=key.endsWith('2')
@@ -96,6 +98,33 @@ function regionalMap(key,previous,labels){
   return `<g transform="translate(${cx} ${cy})"><circle r="${size*.18}" stroke="white" stroke-width="${size/18}"/><text y="${size*.29}" x="${size*(right?-.32:.32)}" style="font-size:${size}px;text-anchor:${right?'end':'start'};stroke-width:${size*.16}">${name}</text></g>`
  }).join('')
  const outside=area===sectors.east?'<path fill="#eeeade" d="M700 360L693 413 711 443 702 456 748 481 764 512 764 360Z"/>':area===sectors.west?'<path fill="#eeeade" d="M178 250H565L512 334 446 333 417 318 385 327 344 307 307 291 264 292 212 322 180 322Z M178 560L232 566 260 649 307 705 343 808 397 866 404 923 488 994 503 1118 593 1210H178Z"/>':''
- return `<svg class="land war" style="overflow:hidden" viewBox="${area.box.join(' ')}" role="img" aria-label="Regionaler Frontverlauf bei ${area.towns[1][0]}"><defs><clipPath id="sheet"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#sheet)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${traceColors.s}"/><path d="${current}" fill="${traceColors[area.color]}" stroke="#493934" stroke-width="${size*.12}"/>${previous&&second?`<path d="${path(0)}" fill="none" stroke="#17376b" stroke-dasharray="${size*.28} ${size*.2}" stroke-width="${size*.13}"/>`:''}${outside}${labels?markers:''}</g></svg>
- <svg class="locator" viewBox="125 109 235 226" aria-label="Lage in Bosnien und Herzegowina"><path d="${outlines.BIH}" fill="#e4decf" stroke="#49453c" stroke-width="3"/><circle cx="${area.pin[0]}" cy="${area.pin[1]}" r="15" fill="#ffce24" stroke="#30291c" stroke-width="5"/></svg>`
+ const id=inset?'eastInset':detail?'detailSheet':'countrySheet'
+ const bounds=`x="${x}" y="${y}" width="${w}" height="${h}"`
+ const width=detail?size*.12:1/area.matrix[0]
+ const front=`<defs><clipPath id="${id}"><rect ${bounds}/></clipPath></defs>
+ <g clip-path="url(#${id})">
+ <rect ${bounds} fill="${traceColors.s}"/>
+ <path d="${current}" fill="${traceColors[area.color]}" stroke="#352b29" stroke-width="${width}"/>
+ ${previous&&second?`<path d="${path(0)}" fill="none" stroke="#17376b" stroke-dasharray="${width*1.7} ${width*1.2}" stroke-width="${width*1.2}"/>`:''}
+ ${detail?outside:''}${detail&&labels?markers:''}</g>`
+ if(inset)return front
+ if(detail)return `<svg class="land war" viewBox="${area.box.join(' ')}" role="img" aria-label="Vergrösserter Frontabschnitt bei ${area.towns[1][0]}">${front}</svg>`
+ const base=key==='west2'?'oct':2
+ const transform='matrix('+area.matrix.join(' ')+')'
+ return `<g opacity=".33">${controlAreas(base)}</g>
+ <g clip-path="url(#biHoutline)"><g class="sector" transform="${transform}">${front}</g></g>
+ <path d="${outlines.BIH}" fill="none" stroke="#473f32" stroke-width=".85"/>
+ <rect class="coverage" ${bounds} transform="${transform}" fill="none" stroke="#423527" stroke-dasharray="3 2" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`
+}
+
+// Feste Vergrösserung im freien Südwesten des Kartenrahmens.
+function eastInset(key,compare,labels){
+ return `<g transform="translate(109 246)">
+  <text x="0" y="-5" style="text-anchor:start;font-size:8px">Detail · Srebrenica</text>
+  <svg width="96" height="76" viewBox="251 360 513 405">
+   ${regionalMap(key,compare,false,true,true)}
+   ${labels?'<circle cx="611" cy="622" r="10" stroke="#fff" stroke-width="4"/><text x="585" y="631" style="text-anchor:end;font-size:38px;stroke-width:8px">Srebrenica</text>':''}
+  </svg>
+  <rect width="96" height="76" fill="none" stroke="#423527" stroke-width=".6"/>
+ </g>`
 }
