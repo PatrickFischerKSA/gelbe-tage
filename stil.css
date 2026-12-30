@@ -108,3 +108,12 @@ dialog:has(#frontPanel){height:94dvh;overflow-anchor:none}
 #stand p{margin:5px 0 0}
 .authorBox{background:#f3efdf;padding:18px 20px;border-left:4px solid #ffca19;margin:20px 0}
 .authorBox h3{font:normal 26px/1.15 Georgia;text-transform:none;letter-spacing:-.5px;color:inherit;margin:0}
+.portrait{float:right;margin:0 0 12px 18px;width:34%}
+.portrait img{width:100%;height:auto;border-radius:3px}
+.portrait figcaption{font:12px/1.4 Arial;color:#554f44}
+.interview{clear:both;border-top:1px solid #cdc6ad;margin-top:18px;padding-top:18px}
+.interview h4{font:normal 22px/1.2 Georgia;margin:0}
+#loadInterview{display:block;background:#21211e;color:white;margin:14px 0 10px;padding:12px 15px}
+#loadInterview:hover{background:#48493e}
+#interviewPlayer{width:100%;aspect-ratio:16/9;border:0;display:block;margin:12px 0 8px;background:#181812}
+@media(max-width:480px){.portrait{width:39%;margin-left:12px}.authorBox #authorTitle{font-size:23px}}

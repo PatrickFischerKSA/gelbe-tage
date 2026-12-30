@@ -35,7 +35,20 @@ function render(){
  window.scrollTo(0,0)
 }
 function show(html){$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
-$('modal').onclick=e=>{if(e.target.closest('a[href^="#"]'))$('modal').close()}
+$('modal').onclick=e=>{
+ if(e.target.closest('a[href^="#"]'))$('modal').close()
+ if(e.target.id==='loadInterview'){
+  const frame=document.createElement('iframe')
+  frame.id='interviewPlayer'
+  frame.title='arttv · Gelbe Tage mit Daniela Janjic'
+  frame.referrerPolicy='no-referrer'
+  frame.allowFullscreen=true
+  frame.src='https://arttv.ch/videoembed/?vid_id=651'
+  e.target.replaceWith(frame)
+  frame.scrollIntoView({block:'nearest'})
+ }
+}
+$('modal').addEventListener('close',()=>$('interviewPlayer')?.remove())
 $('list').onclick=()=>show('<h2>Alle Szenen</h2><div class="links">'+menu()+'</div>')
 $('note').oninput=()=>{data[index].text=$('note').value;persist()}
 $('done').onclick=()=>{data[index].done=!data[index].done;persist();progress()}
@@ -52,10 +65,23 @@ $('journal').onclick=()=>{
 $('info').onclick=()=>show(`<small>Daniela Janjic</small><h2>Gelbe Tage</h2>
 <p>Wie wird aus einem Mitspieler ein Feind? Folge beim Lesen dem Wort «wir». Zeichne nach jedem Akt einen Kreis um die Figuren, die damit gemeint sind.</p>
 <section class="authorBox" aria-labelledby="authorTitle">
+<figure class="portrait">
+<a href="https://www.archiv.burg-huelshoff.de/programm/kuenstlerinnen/daniela-janjic" target="_blank" rel="noopener noreferrer">
+<img src="https://www.archiv.burg-huelshoff.de/media/pages/programm/kuenstlerinnen/daniela-janjic/f30aa3a4c4-1622615948/daniela-janjic-c-daniela-janjic-481x584-q92-500x-q90.jpg" alt="Porträt von Daniela Janjic" referrerpolicy="no-referrer" onerror="this.hidden=true">
+</a>
+<figcaption>© Daniela Janjic<br><a href="https://www.archiv.burg-huelshoff.de/programm/kuenstlerinnen/daniela-janjic" target="_blank" rel="noopener noreferrer">Burg Hülshoff ↗</a></figcaption>
+</figure>
 <small>Zur Autorin</small><h3 id="authorTitle">Daniela Janjic</h3>
 <p>Daniela Janjic wurde 1984 in Mostar geboren. Sie wuchs in Bosnien und Herzegowina und in Schweden auf. 1993 kam sie in die Schweiz.</p>
 <p>Ihr erstes Theaterstück «Gelbe Tage» entstand 2005/06 in der Zürcher Schreibwerkstatt «Dramenprozessor». Janjic lässt den Schauplatz offen. Woran erkennst du in <a href="#9">Szene 9</a>, wie der Krieg die Stadt verändert hat?</p>
 <div class="source"><a href="https://www.rowohlt-theaterverlag.de/autor/daniela-janjic-198" target="_blank" rel="noopener">Rowohlt Theater Verlag ↗</a> · <a href="https://mtlproduktionen.ch/produktionen/daniela-janjic" target="_blank" rel="noopener">MTL Produktionen ↗</a></div>
+<div class="interview">
+<small>Im Gespräch · arttv · 4 Min. 40 Sek.</small>
+<h4>Daniela Janjic über «Gelbe Tage»</h4>
+<p>Der Beitrag verbindet Szenen aus der Inszenierung mit einem Interview. Bei <strong>1:35</strong> und <strong>2:30</strong> ist Janjic selbst zu sehen.</p>
+<button type="button" id="loadInterview">▶ Video von arttv laden</button>
+<a class="source" href="https://arttv.ch/buehne/gelbe-tage/" target="_blank" rel="noopener noreferrer">Beitrag bei arttv öffnen ↗</a>
+</div>
 </section>
 <h3>Figuren · S. 2</h3>Die Frau (25) und ihr Bruder (21) zählen zu den «hinterhältigen Kartoffeln». Der Mann (26) gehört zu den «verdorbenen Bauern». Die «roten Aggros» treten als dritte Partei ohne eigene Bühnenfigur auf. Die abwertenden Namen legen keine eindeutige Zuordnung zu realen Bevölkerungsgruppen fest.
 <h3>Lesespuren</h3>
