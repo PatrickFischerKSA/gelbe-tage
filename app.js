@@ -22,7 +22,8 @@ function render(){
  document.title=t+' · Gelbe Tage'
  $('content').innerHTML=`<div class="hero"><div><small>Daniela Janjic · Gelbe Tage</small><h1>${t}</h1><b>${act(index)}. Akt &nbsp; / &nbsp; Szene ${num(index)}</b> &nbsp; · &nbsp; S. ${page}</div>${stage(index)}</div>
  <div class="grid"><section><small>Im Text</small><h2>Was geschieht?</h2>${plot}</section><section><small>Sachkommentar</small><h2>${term}</h2>${fact}</section></div>
- <section class="idea"><small>Szenische Skizze &nbsp; / &nbsp; Regieidee</small>${idea}</section>`
+ <section class="idea"><small>Szenische Skizze &nbsp; / &nbsp; Regieidee</small>${idea}</section>
+ ${historyCard(index)}`
  $('note').value=data[index].text||''
  $('question').textContent=q
  $('status').textContent=saved?'Notizen bleiben in diesem Browser.':'Speichern blockiert. Bitte Notizbuch exportieren.'
@@ -30,6 +31,7 @@ function render(){
  $('next').textContent=index===16?'Notizbuch →':'Weiter →'
  $('pdf').textContent=url?'PDF S. '+page.split('–')[0]+' ↗':'PDF öffnen ↗'
  progress()
+ readScene()
  window.scrollTo(0,0)
 }
 function show(html){$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
@@ -54,7 +56,7 @@ $('info').onclick=()=>show(`<small>Daniela Janjic</small><h2>Gelbe Tage</h2>
 <p>Spiel und Bündnis · <a href="#2">Mannschaften</a> → <a href="#5">Allianz</a> → <a href="#8">Bruch</a></p>
 <p>Glück und Angst · <a href="#3">Sonne</a> → <a href="#6">Gelber Tag</a> → <a href="#14">Nacht</a></p>
 <p>Wer erzählt? · <a href="#7">Graben</a> → <a href="#8">Bruder</a> → <a href="#14">Mann</a> → <a href="#17">Schluss</a></p>
-<h3>Zur Arbeit mit dem Text</h3>Die Seiten beziehen sich auf das 42-seitige Manuskript des Rowohlt Theater Verlags. Über «PDF öffnen» kannst du dein Exemplar lokal hinzunehmen. Die Bilder und Regieideen sind eigene Entwürfe. Die letzten Szenen behandeln häusliche Gewalt, eine Todesdrohung und Suizid.
+<h3>Zur Arbeit mit dem Text</h3>Die Seiten beziehen sich auf das 42-seitige Manuskript des Rowohlt Theater Verlags. Der Originaltext wird mit dem Passwort im Browser freigeschaltet. Über «PDF öffnen» kannst du zusätzlich dein eigenes Exemplar aufrufen. Die Bilder und Regieideen sind eigene Entwürfe. Die letzten Szenen behandeln häusliche Gewalt, eine Todesdrohung und Suizid.
 <h3>Werkangaben</h3>Uraufführung am 26. Januar 2008 im Theater an der Winkelwiese in Zürich unter der Regie von Stephan Roppel. <a target="_blank" rel="noopener" href="https://www.rowohlt-theaterverlag.de/theaterstueck/gelbe-tage-1874">Zum Verlag ↗</a>`)
 function openPDF(){window.open(url+'#page='+parseInt(scenes[index][1]),'_blank','noopener')}
 $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('modal').close();render();openPDF()}
